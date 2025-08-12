@@ -3,10 +3,10 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { useSearchParams } from "next/navigation";
 import useGoogleAds from "@/hooks/useGoogleAds";
-import usePostback from "@/hooks/usePostback";
 import useFacebookAds from "@/hooks/useFacebookAds";
 import { useEffect } from "react";
 import Constants from "@/constants/constants";
+import { initLanguale } from "@/utils/language";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",
@@ -66,6 +66,10 @@ export default function RootLayout({
 	};
 
 	useEffect(() => {
+		// 初始化多语言
+		initLanguale();
+
+		// 初始化广告追踪
 		initAds();
 	}, []);
 
